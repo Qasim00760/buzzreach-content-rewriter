@@ -39,6 +39,7 @@ export function createApp({ generate = createDefaultGenerator(), limiter = rateL
     route(summarizeRequestSchema, async ({ article, model }) => ({
       summary: await summarize(article, generate, { prefer: model }),
       model: generate.modelName?.() ?? "",
+      fallback: generate.fallbackReason?.() ?? "",
     })),
   );
   app.post("/api/write", writeLimiter, route(writeRequestSchema, (body) => writeVersion(body.platform, body, generate, { prefer: body.model })));

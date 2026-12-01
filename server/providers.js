@@ -10,9 +10,11 @@ const worthFallback = (err) => !(err instanceof ModelError) || err.status !== 40
  */
 export function createFallbackGenerator(providers, { cooldownMs = 60_000, now = Date.now } = {}) {
   let last = providers[0];
+  let reason = "";
   const restingUntil = new Map(); // provider -> time; skip a provider that just hit its quota
   async function generate(req, opts) {
     let lastErr;
+    reason = "";
     const ready = providers.filter((p) => (restingUntil.get(p) ?? 0) <= now());
     for (const p of ready.length ? ready : providers) {
       try {
@@ -24,11 +26,14 @@ export function createFallbackGenerator(providers, { cooldownMs = 60_000, now = 
         if (!worthFallback(err)) throw err;
         if (err instanceof ModelError && (err.status === 429 || err.status === 503)) restingUntil.set(p, now() + cooldownMs);
         console.warn("Provider failed, trying the next one", p.modelName?.(), err.message);
+        reason = `${p.modelName?.() || "first provider"}: ${err.message}`;
       }
     }
     throw lastErr;
   }
   generate.modelName = () => last?.modelName?.() ?? "";
+  /** Why the backup answered the last request, or "" when the first provider did. */
+  generate.fallbackReason = () => reason;
   return generate;
 }
 
