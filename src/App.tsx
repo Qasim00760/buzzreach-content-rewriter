@@ -202,9 +202,14 @@ export default function App() {
               ))}
             </ol>
             {summary.facts.length > 0 && (
-              <p className="facts">
-                <span className="muted">Facts kept exactly:</span> {summary.facts.join("; ")}
-              </p>
+              <div className="facts">
+                <span className="facts-label">Facts kept exactly</span>
+                <ul>
+                  {summary.facts.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+              </div>
             )}
           </section>
         )}
