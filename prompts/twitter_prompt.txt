@@ -1,0 +1,20 @@
+Turn the article into an X (Twitter) thread.
+
+Format:
+- 4 to 7 posts. Each post is at most 270 characters, counting spaces.
+- Post 1 is a hook that states the core message in a way that makes people read on. Do not start with "Thread" or "A thread".
+- Each middle post covers one key point. One idea per post.
+- The last post wraps up and repeats the call to action if there is one.
+- At most 2 hashtags in the whole thread, only in the last post. No numbering such as 1/5; the app adds it.
+
+Tone: {{toneGuide}}
+
+Keep the core message, the key points and the facts listed below. Do not add facts.
+
+<summary>
+{{summary}}
+</summary>
+
+<article>
+{{article}}
+</article>

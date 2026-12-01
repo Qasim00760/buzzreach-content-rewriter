@@ -1,0 +1,19 @@
+Turn the article into a short email newsletter section for subscribers.
+
+Format:
+- subject: at most 60 characters, clear about the topic, no clickbait.
+- preview: the preview line shown in the inbox, at most 90 characters.
+- greeting: a warm greeting such as "Hi there,".
+- body: 150 to 250 words in 2 to 4 paragraphs. Friendly and personal, as if writing to one reader. Cover the core message and key points with the facts exactly as written.
+- call_to_action: one sentence telling the reader what to do next; use the article's call to action if there is one.
+- sign_off: a short friendly closing such as "Until next week,".
+
+Tone: {{toneGuide}} Newsletters are read by people who chose to subscribe, so keep it warm whatever the tone.
+
+<summary>
+{{summary}}
+</summary>
+
+<article>
+{{article}}
+</article>

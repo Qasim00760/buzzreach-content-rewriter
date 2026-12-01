@@ -1,0 +1,13 @@
+Read the article and pull out what every version must keep.
+
+Work in this order:
+1. Write the core message: the one idea the article wants the reader to take away, in one sentence of at most 30 words.
+2. List the 3 to 5 key points that support it, each in one short sentence, in the article's order.
+3. Copy every hard fact exactly as written: numbers, percentages, prices, dates, names of people, products, places and organisations.
+4. Note the intended audience and any call to action the article makes (empty string if none).
+
+Use only what is in the article.
+
+<article>
+{{article}}
+</article>

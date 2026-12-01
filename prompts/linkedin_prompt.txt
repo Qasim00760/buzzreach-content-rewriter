@@ -1,0 +1,19 @@
+Turn the article into one LinkedIn post.
+
+Format:
+- 120 to 220 words.
+- A first line of at most 15 words that makes a professional reader stop scrolling. It must state or tease the core message.
+- Short paragraphs of one to three sentences, separated by blank lines.
+- Cover the key points. Use the facts exactly as written.
+- End with a question or the call to action to invite comments.
+- 3 relevant hashtags, returned separately, not inside the text.
+
+Tone: {{toneGuide}} LinkedIn readers are professionals, so stay credible even when the tone is light.
+
+<summary>
+{{summary}}
+</summary>
+
+<article>
+{{article}}
+</article>

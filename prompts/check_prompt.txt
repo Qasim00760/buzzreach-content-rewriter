@@ -1,0 +1,16 @@
+You are checking three rewrites of one article before they are published.
+
+For each version (twitter, linkedin, newsletter):
+1. Decide whether it keeps the core message. Answer true or false.
+2. List the numbers of the key points it covers (1 based, from the list below).
+3. List any statement that changes a fact, contradicts the article, or adds a claim the article does not make. Quote the statement briefly. Empty list if none.
+
+Be strict about facts and lenient about wording: a different phrasing of the same idea counts as kept.
+
+<summary>
+{{summary}}
+</summary>
+
+<versions>
+{{versions}}
+</versions>
