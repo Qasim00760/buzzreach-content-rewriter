@@ -83,6 +83,13 @@ describe("rule checks", () => {
   });
 });
 
+describe("text clean up", () => {
+  it("replaces non-breaking hyphens and spaces", async () => {
+    const { plainText } = await import("../server/pipeline.js");
+    expect(plainText({ a: ["one\u2011week", "18\u202f%"] })).toEqual({ a: ["one-week", "18 %"] });
+  });
+});
+
 describe("API", () => {
   it("summarises the article and reports the model", async () => {
     const res = await request(app()).post("/api/summarize").send({ article });

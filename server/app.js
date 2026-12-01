@@ -13,7 +13,8 @@ export function createApp({ generate = createDefaultGenerator(), limiter = rateL
   app.set("trust proxy", true);
   app.use(express.json({ limit: "200kb" }));
 
-  app.get("/api/health", (_req, res) => res.json({ ok: true }));
+  // Shows which providers have a key (never the key itself), to explain which model answered.
+  app.get("/api/health", (_req, res) => res.json({ ok: true, gemini: Boolean(process.env.GEMINI_API_KEY), groq: Boolean(process.env.GROQ_API_KEY) }));
 
   /** Validate the body, run the handler, and turn errors into clear JSON messages. */
   const route = (schema, handler) => async (req, res) => {

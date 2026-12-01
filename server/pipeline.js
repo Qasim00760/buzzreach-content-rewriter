@@ -3,8 +3,16 @@ import { ModelError } from "./gemini.js";
 import { buildCheckPrompt, buildPlatformPrompt, buildSummaryPrompt, loadPrompt } from "./prompts.js";
 import { CREATIVITY, OUTPUT, consistencySchema, jsonSchemas, summarySchema } from "./schemas.js";
 
+/** Some models write special dashes and spaces that paste badly; use plain ones. */
+export function plainText(value) {
+  if (typeof value === "string") return value.replace(/[\u2010\u2011\u2012]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ");
+  if (Array.isArray(value)) return value.map(plainText);
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, plainText(v)]));
+  return value;
+}
+
 function validate(schema, data, what) {
-  const parsed = schema.safeParse(data);
+  const parsed = schema.safeParse(plainText(data));
   if (!parsed.success) throw new ModelError(`The model's ${what} did not have the expected shape. Try again.`);
   return parsed.data;
 }
